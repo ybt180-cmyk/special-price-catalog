@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Price – DK DARIKA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --burgundy: #6B1A2A;
+      --burgundy-dark: #4e1220;
+      --gold: #C9A84C;
+      --cream: #FAF8F5;
+      --white: #ffffff;
+      --grey: #F4F4F5;
+      --text: #1a1a1a;
+      --text-muted: #6b7280;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--burgundy);
+      position: relative;
+      overflow: hidden;
+      padding: 56px 24px 48px;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 8vw, 56px);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .hero-title span { color: var(--gold); font-style: italic; }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .price-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--burgundy-dark);
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 700;
+      padding: 10px 32px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .price-unit {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+    }
+
+    .stock-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      margin-bottom: 28px;
+    }
+    .stock-dot { width: 7px; height: 7px; background: #f87171; border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #06C755;
+      color: white;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(6,199,85,0.4);
+    }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(6,199,85,0.5); }
+    .cta-btn svg { width: 22px; height: 22px; fill: white; }
+
+    /* ─── SECTION HEADER ─── */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 20px 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+    .section-line {
+      width: 40px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    /* ─── FABRIC GRID ─── */
+    .fabric-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 600px) {
+      .fabric-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+
+    .fabric-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .fabric-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(107,26,42,0.15);
+    }
+    .fabric-img-wrap {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+    .fabric-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .fabric-card:hover .fabric-img-wrap img { transform: scale(1.05); }
+
+    .fabric-code-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(107,26,42,0.88);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .fabric-info {
+      padding: 12px 14px 14px;
+    }
+    .fabric-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .fabric-detail {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .fabric-price-tag {
+      display: inline-block;
+      background: #fff7e6;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      border: 1px solid #fcd34d;
+    }
+
+    /* ─── ROOM INSPIRATION CARD ─── */
+    .room-card {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      padding: 0 20px;
+    }
+    .room-card-inner {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16/9;
+      cursor: pointer;
+    }
+    @media (max-width: 480px) { .room-card-inner { aspect-ratio: 4/3; } }
+    .room-card-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .room-card-inner:hover img { transform: scale(1.03); }
+    .room-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .room-label {
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .room-label strong { display: block; font-size: 17px; font-weight: 700; }
+
+    /* ─── FOOTER CTA ─── */
+    .footer-cta {
+      background: var(--burgundy);
+      padding: 40px 24px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .footer-cta p {
+      color: rgba(255,255,255,0.75);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .footer-cta strong { color: white; display: block; font-size: 18px; margin-bottom: 8px; }
+
+    /* ─── LIGHTBOX ─── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      font-size: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+    /* ─── BRAND FOOTER ─── */
+    .brand-footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Special Price
+    </div>
+    <h1 class="hero-title">ราคา<span>พิเศษ</span></h1>
+    <p class="hero-subtitle">ผ้าม่านคุณภาพสูง UV Protection Fabric (Dim-out)<br>หน้ากว้าง 2.80 M — คอลเลคชัน DK V15</p>
+    <div class="price-badge">99 บาท / หลา</div>
+    <span class="price-unit">ราคาพิเศษสำหรับดีลเลอร์เท่านั้น</span>
+    <div class="stock-notice">
+      <span class="stock-dot"></span>
+      สินค้ามีจำนวนจำกัด — กรุณาสอบถามสต็อกที่แอดมิน
+    </div>
+    <br>
+    <a href="https://line.me/R/ti/p/@dkdarika" class="cta-btn" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      สอบถามผ่าน LINE @dkdarika
+    </a>
+  </div>
+</section>
+
+<!-- SECTION: DK61 Room Inspiration -->
+<div class="section">
+  <h2 class="section-title">Room Inspiration</h2>
+  <div class="section-line"></div>
+</div>
+<div class="room-card">
+  <div class="room-card-inner" onclick="openLightbox(this.querySelector('img').src)">
+    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK61_08VisualRoomforInspiration_36c3457c.jpeg" alt="Room Inspiration DK61" loading="lazy" />
+    <div class="room-overlay">
+      <div class="room-label">
+        <strong>DK61 Series</strong>
+        UV Protection Dim-out · หน้ากว้าง 2.80 M
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: DK60 -->
+<div class="section">
+  <h2 class="section-title">DK60 Series</h2>
+  <div class="section-line"></div>
+</div>
+<div class="fabric-grid">
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK60_03_05d251a0.jpeg" alt="DK 60/03" loading="lazy" />
+      <span class="fabric-code-badge">DK 60/03</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 60/03</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK60_07_641ba1e6.jpeg" alt="DK 60/07" loading="lazy" />
+      <span class="fabric-code-badge">DK 60/07</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 60/07</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: DK61 -->
+<div class="section">
+  <h2 class="section-title">DK61 Series</h2>
+  <div class="section-line"></div>
+</div>
+<div class="fabric-grid">
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK61_03_d45f01b3.jpeg" alt="DK 61/03" loading="lazy" />
+      <span class="fabric-code-badge">DK 61/03</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 61/03</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK61_05_38ff6cb1.jpeg" alt="DK 61/05" loading="lazy" />
+      <span class="fabric-code-badge">DK 61/05</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 61/05</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK61_08_4d2d2b23.jpeg" alt="DK 61/08" loading="lazy" />
+      <span class="fabric-code-badge">DK 61/08</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 61/08</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: DK62 -->
+<div class="section">
+  <h2 class="section-title">DK62 Series</h2>
+  <div class="section-line"></div>
+</div>
+<div class="fabric-grid">
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK62_03_ab81d086.jpeg" alt="DK 62/03" loading="lazy" />
+      <span class="fabric-code-badge">DK 62/03</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 62/03</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK62_08_4afb4731.jpeg" alt="DK 62/08" loading="lazy" />
+      <span class="fabric-code-badge">DK 62/08</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 62/08</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: DK63 -->
+<div class="section">
+  <h2 class="section-title">DK63 Series</h2>
+  <div class="section-line"></div>
+</div>
+<div class="fabric-grid">
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK63_01_8d40b00c.jpeg" alt="DK 63/01" loading="lazy" />
+      <span class="fabric-code-badge">DK 63/01</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 63/01</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK63_03_a50a49d1.jpeg" alt="DK 63/03" loading="lazy" />
+      <span class="fabric-code-badge">DK 63/03</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 63/03</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK63_05_42b790ed.jpeg" alt="DK 63/05" loading="lazy" />
+      <span class="fabric-code-badge">DK 63/05</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 63/05</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: DK64 -->
+<div class="section">
+  <h2 class="section-title">DK64 Series</h2>
+  <div class="section-line"></div>
+</div>
+<div class="fabric-grid">
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK64_03_7bd92714.jpeg" alt="DK 64/03" loading="lazy" />
+      <span class="fabric-code-badge">DK 64/03</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 64/03</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK64_09_671a76ca.jpeg" alt="DK 64/09 Room" loading="lazy" />
+      <span class="fabric-code-badge">DK 64/09</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 64/09</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+  <div class="fabric-card" onclick="openLightbox(this.querySelector('img').src)">
+    <div class="fabric-img-wrap">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663420142720/it5rQDEsXRzxryu9GkdBTK/DK64_09_01_e7d88785.jpeg" alt="DK 64/09 Fabric" loading="lazy" />
+      <span class="fabric-code-badge">DK 64/09 (Texture)</span>
+    </div>
+    <div class="fabric-info">
+      <div class="fabric-name">DK 64/09 — Texture</div>
+      <div class="fabric-detail">หน้ากว้าง 2.80 M<br>UV Protection Fabric (Dim-out)</div>
+      <span class="fabric-price-tag">฿99 / หลา</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <strong>สนใจสั่งซื้อหรือสอบถามสต็อก?</strong>
+  <p>ติดต่อแอดมิน DK DARIKA ผ่าน LINE ได้เลย</p>
+  <a href="https://line.me/R/ti/p/@dkdarika" class="cta-btn" target="_blank">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:22px;fill:white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    LINE @dkdarika
+  </a>
+</div>
+
+<div class="brand-footer">
+  © DK DARIKA — ราคาพิเศษสำหรับดีลเลอร์เท่านั้น
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" />
+</div>
+
+<script>
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
